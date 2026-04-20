@@ -1,0 +1,175 @@
+/* Base */
+:root {
+  --bg-center: #000010;
+  --bg-edge: #000000;
+  --panel-bg: rgba(12, 14, 20, 0.78);
+  --accent: #00e6ff;
+  --muted: #bcd7e6;
+  --glass-shadow: 0 8px 30px rgba(0, 230, 255, 0.06);
+}
+
+/* Página y fondo espacial */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--muted);
+  overflow: hidden;
+  background: radial-gradient(1200px 700px at 50% 35%, var(--bg-center) 0%, #000014 40%, var(--bg-edge) 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Capas principales */
+#three-root { position: absolute; inset: 0; z-index: 1; pointer-events: auto; }
+#canvas, canvas, renderer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 2; pointer-events: auto; }
+
+/* Panel HUD */
+.panel {
+  position: absolute;
+  right: 22px;
+  top: 22px;
+  width: 240px;
+  padding: 16px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(18,20,28,0.86), rgba(8,10,14,0.72));
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(6px) saturate(120%);
+  border: 1px solid rgba(120, 220, 255, 0.1);
+  z-index: 50; /* Unificado y asegurado por encima de todo */
+  transition: border-color 0.3s ease;
+}
+
+.panel:hover {
+  border-color: rgba(120, 220, 255, 0.25);
+}
+
+/* Título */
+.panel h2 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  color: var(--accent);
+  letter-spacing: 1px; /* Un poco más de espacio para verse técnico */
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(0, 230, 255, 0.3);
+  border-bottom: 1px solid rgba(0, 230, 255, 0.15);
+  padding-bottom: 8px;
+}
+
+/* Labels y controles */
+.panel label {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #cfeefc;
+}
+
+/* Small helper text and values */
+.panel .val, .panel .value { /* Cubre ambos nombres de clase por si acaso */
+  float: right;
+  font-weight: bold;
+  color: #ffffff;
+  font-size: 12px;
+  text-shadow: 0 0 5px var(--accent);
+}
+
+/* Range inputs estilo moderno */
+.panel input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  border-radius: 999px;
+  outline: none;
+  margin-top: 10px;
+}
+
+/* Thumb */
+.panel input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.45), 0 0 10px rgba(0,230,255,0.3);
+  border: 2px solid var(--accent);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.panel input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.45), 0 0 15px var(--accent);
+}
+
+/* Buttons */
+.panel button {
+  display: inline-block;
+  width: 100%; /* Botón completo más estético en paneles */
+  margin-top: 18px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  cursor: pointer;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 800;
+  color: #000;
+  background: linear-gradient(90deg, var(--accent), #0077ff);
+  box-shadow: 0 6px 18px rgba(0, 120, 255, 0.15);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.2s ease;
+}
+
+.panel button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.2);
+  box-shadow: 0 10px 25px rgba(0, 120, 255, 0.3);
+}
+
+/* Subtle star overlay animado */
+@keyframes spaceDrift {
+  0% { background-position: 0px 0px, 0px 0px; opacity: 0.05; }
+  50% { opacity: 0.08; }
+  100% { background-position: -20px 20px, -10px 10px; opacity: 0.05; }
+}
+
+body::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: -50px; /* Margen extra para que la animación no corte bordes */
+  background-image:
+    radial-gradient(rgba(255,255,255,0.9) 1px, transparent 1px),
+    radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1px);
+  background-size: 800px 800px, 400px 400px;
+  mix-blend-mode: screen;
+  z-index: 1;
+  animation: spaceDrift 25s linear infinite; /* Movimiento sutil */
+}
+
+/* Optional small credit or HUD label */
+.credit {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  color: rgba(200, 230, 255, 0.4);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+  .panel {
+    left: 12px;
+    right: 12px;
+    top: 12px;
+    width: auto;
+    padding: 14px;
+  }
+}
